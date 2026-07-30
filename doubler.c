@@ -59,29 +59,6 @@ static inline int evaluateResult(uint64_t num, uint64_t buttHeadNum)
     }
 }
 
-void testMultiplierRange(uint64_t multiplier)
-{
-    uint64_t numFrom = multiplier;
-    uint64_t numTo = (multiplier * 10) - 1;
-
-    // Go by tens through the core numbers, testing the moving digits around it.
-    // The core is the part of the number that doesn't move.
-    for (uint64_t buttHeadcore = (numFrom / 10); buttHeadcore <= numTo; buttHeadcore++)
-    {
-        uint64_t core = (buttHeadcore * 10);
-        for (uint64_t movingDigit = 1; movingDigit <= 9; movingDigit++)
-        {
-            uint64_t num = core + movingDigit;
-            uint64_t buttHeadNum = buttHeadcore + (movingDigit * multiplier);
-
-            evaluateResult(num, buttHeadNum);
-            loops++;
-        }
-    }
-
-    numsTested += (numTo - numFrom + 1);
-}
-
 void optimized()
 {
     uint64_t multiplierFrom = 10;
