@@ -1,80 +1,82 @@
 #define _POSIX_C_SOURCE 199309L
 #include <stdio.h>
+#include <stdint.h>
 #include <time.h>
+
 
 // Inspired by VSauce's short
 // https://www.youtube.com/shorts/y-TQq6sQ4Z0
 
 // Hint: All butt head numbers under maxint are 6 digits long.
 
-int numsTested = 0;
-int numsFound = 0;
-long long loops = 0;
+uint64_t numsTested = 0;
+uint64_t numsFound = 0;
+uint64_t loops = 0;
 
-int evaluateResult(int num, int buttHeadNum)
+static inline int evaluateResult(uint64_t num, uint64_t buttHeadNum)
 {
+//    printf("Testing %lu,%lu\n", num, buttHeadNum);
     if (buttHeadNum == (num * 3))
     {
-        printf("Butt head tripler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head tripler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 
     if (buttHeadNum == (num * 4))
     {
-        printf("Butt head quadroupler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head quadroupler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 
     if (buttHeadNum == (num * 5))
     {
-        printf("Butt head quintoupler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head quintoupler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 
     if (buttHeadNum == (num * 6))
     {
-        printf("Butt head sextoupler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head sextoupler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 
     if (buttHeadNum == (num * 7))
     {
-        printf("Butt head septoupler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head septoupler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 
     if (buttHeadNum == (num * 8))
     {
-        printf("Butt head octoupler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head octoupler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 
     if (buttHeadNum == (num * 9))
     {
-        printf("Butt head nonupler! %d -> %d\n", num, buttHeadNum);
+        printf("Butt head nonupler! %lu -> %lu\n", num, buttHeadNum);
         numsFound++;
     }
 }
 
-int testMultiplierRange(int multiplier)
+void testMultiplierRange(uint64_t multiplier)
 {
-    int numFrom = multiplier;
-    int numTo = (multiplier * 10) - 1;
+    uint64_t numFrom = multiplier;
+    uint64_t numTo = (multiplier * 10) - 1;
 
     // Go by tens through the core numbers, testing the moving digits around it.
     // The core is the part of the number that doesn't move.
-    for (int buttHeadcore = (numFrom / 10); buttHeadcore <= numTo; buttHeadcore++)
+    for (uint64_t buttHeadcore = (numFrom / 10); buttHeadcore <= numTo; buttHeadcore++)
     {
-        int core = (buttHeadcore * 10);
-        for (int movingDigit = 1; movingDigit <= 9; movingDigit++)
+        uint64_t core = (buttHeadcore * 10);
+        for (uint64_t movingDigit = 1; movingDigit <= 9; movingDigit++)
         {
-            int num = core + movingDigit;
-            int buttHeadNum = buttHeadcore + (movingDigit * multiplier);
+            uint64_t num = core + movingDigit;
+            uint64_t buttHeadNum = buttHeadcore + (movingDigit * multiplier);
 
             evaluateResult(num, buttHeadNum);
             loops++;
         }
-        loops++;
     }
 
     numsTested += (numTo - numFrom + 1);
@@ -82,43 +84,44 @@ int testMultiplierRange(int multiplier)
 
 void optimized()
 {
-    for (int multiplier = 10; multiplier <= 100000; multiplier *= 10)
+    uint64_t multiplierFrom = 10;
+    uint64_t multiplierTo = 100000;
+
+    for (uint64_t multiplier = multiplierFrom; multiplier <= multiplierTo; multiplier *= 10)
     {
-        int numFrom = multiplier;
-        int numTo = (multiplier * 10) - 1;
+        uint64_t numFrom = multiplier;
+        uint64_t numTo = (multiplier * 10) - 1;
 
         // Go by tens through the core numbers, testing the moving digits around it.
         // The core is the part of the number that doesn't move.
-        for (int buttHeadcore = (numFrom / 10); buttHeadcore <= (numTo / 10); buttHeadcore++)
+        for (uint64_t buttHeadcore = (multiplier / 10); buttHeadcore < multiplier; buttHeadcore++)
         {
-            int core = (buttHeadcore * 10);
-            for (int movingDigit = 1; movingDigit <= 9; movingDigit++)
+            uint64_t core = (buttHeadcore * 10);
+            for (uint64_t movingDigit = 1; movingDigit <= 9; movingDigit++)
             {
-                int num = core + movingDigit;
-                int buttHeadNum = buttHeadcore + (movingDigit * multiplier);
+                uint64_t num = core + movingDigit;
+                uint64_t buttHeadNum = buttHeadcore + (movingDigit * multiplier);
 
                 evaluateResult(num, buttHeadNum);
                 loops++;
             }
-            loops++;
         }
 
         numsTested += (numTo - numFrom + 1);
-        loops++;
     }
 }
 
 void simple()
 {
-    int numFrom = 10;
-    int numTo = 999999;
+    uint64_t numFrom = 10;
+    uint64_t numTo = 999999;
 
-    for (int num = numFrom; num <= numTo; num++)
+    for (uint64_t num = numFrom; num <= numTo; num++)
     {
-        int movingDigit = num % 10;
-        int buttHeadNum = num / 10;
+        uint64_t movingDigit = num % 10;
+        uint64_t buttHeadNum = num / 10;
 
-        for (int multiplier = 10; multiplier < 1000000000; multiplier *= 10)
+        for (uint64_t multiplier = 10; multiplier < 1000000000; multiplier *= 10)
         {
             if (buttHeadNum < multiplier)
             {
@@ -129,7 +132,6 @@ void simple()
         }
 
         evaluateResult(num, buttHeadNum);
-        loops++;
     }
 
     numsTested += (numTo - numFrom + 1);
@@ -165,12 +167,12 @@ int main()
         double elapsed_ns_dbl = (double)elapsed_ns;
         double elapsed_ms = elapsed_ns_dbl / 1000000.0;
 
-        printf("Numbers tested: %d\n", numsTested);
-        printf("Numbers found: %d\n", numsFound);
+        printf("Numbers tested: %lu\n", numsTested);
+        printf("Numbers found: %lu\n", numsFound);
         printf("\n");
         printf("Elapsed time: %lld ns (%.3f ms)\n", elapsed_ns, elapsed_ms);
         printf("Speed: %.2f ns/number\n", elapsed_ns_dbl / (double)numsTested);
-        printf("Loops: %lld\n", loops);
+        printf("Loops: %lu\n", loops);
     }
     {
         struct timespec startTime;
@@ -200,12 +202,12 @@ int main()
         double elapsed_ns_dbl = (double)elapsed_ns;
         double elapsed_ms = elapsed_ns_dbl / 1000000.0;
 
-        printf("Numbers tested: %d\n", numsTested);
-        printf("Numbers found: %d\n", numsFound);
+        printf("Numbers tested: %lu\n", numsTested);
+        printf("Numbers found: %lu\n", numsFound);
         printf("\n");
         printf("Elapsed time: %lld ns (%.3f ms)\n", elapsed_ns, elapsed_ms);
         printf("Speed: %.2f ns/number\n", elapsed_ns_dbl / (double)numsTested);
-        printf("Loops: %lld\n", loops);
+        printf("Loops: %lu\n", loops);
    }
 
     return 0;
