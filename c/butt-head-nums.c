@@ -71,15 +71,19 @@ void optimized()
 
         // Go by tens through the core numbers, testing the moving digits around it.
         // The core is the part of the number that doesn't move.
-        for (uint64_t buttHeadcore = (multiplier / 10); buttHeadcore < multiplier; buttHeadcore++)
+        for (uint64_t buttHeadCore = (multiplier / 10); buttHeadCore < multiplier; buttHeadCore++)
         {
-            uint64_t core = (buttHeadcore * 10);
+            uint64_t core = (buttHeadCore * 10);
             for (uint64_t movingDigit = 1; movingDigit <= 9; movingDigit++)
             {
                 uint64_t num = core + movingDigit;
-                uint64_t buttHeadNum = buttHeadcore + (movingDigit * multiplier);
+                uint64_t buttHeadNum = buttHeadCore + (movingDigit * multiplier);
 
-                evaluateResult(num, buttHeadNum);
+                if (buttHeadNum > num)
+                {
+                    evaluateResult(num, buttHeadNum);
+                }
+
                 loops++;
             }
         }
@@ -108,7 +112,10 @@ void simple()
             loops++;
         }
 
-        evaluateResult(num, buttHeadNum);
+        if (buttHeadNum > num)
+        {
+            evaluateResult(num, buttHeadNum);
+        }
     }
 
     numsTested += (numTo - numFrom + 1);
@@ -155,7 +162,7 @@ int main()
         struct timespec startTime;
         struct timespec endTime;
 
-        printf("Optimized\n===========\n");
+        printf("\nOptimized\n===========\n");
 
         if (clock_gettime(CLOCK_MONOTONIC, &startTime) == -1) {
             perror("clock_gettime");
